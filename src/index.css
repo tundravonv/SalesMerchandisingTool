@@ -1,0 +1,453 @@
+@import url('https://www.ikea.com/global/assets/fonts/en/fonts.css');
+@import '@ingka/variables/design-tokens.css';
+@import '@ingka/variables/_light-mode.css';
+@import 'tailwindcss';
+
+/*
+ * App-level Skapa theme.
+ * Update these semantic aliases to restyle the application without changing JSX.
+ */
+:root {
+  --app-font-family: 'Noto IKEA', sans-serif;
+  --app-colour-primary: rgb(var(--colour-semantic-informative, 0, 88, 163));
+  --app-colour-primary-hover: rgb(var(--colour-static-ikea-brand-blue-dark, 0, 70, 130));
+  --app-colour-text: rgb(var(--colour-text-and-icon-1, 17, 17, 17));
+  --app-colour-text-secondary: rgb(var(--colour-text-and-icon-2, 72, 72, 72));
+  --app-colour-border: rgb(var(--colour-neutral-3, 223, 223, 223));
+  --app-colour-border-strong: rgb(var(--colour-neutral-6, 72, 72, 72));
+  --app-colour-surface: rgb(var(--colour-neutral-1, 255, 255, 255));
+  --app-colour-surface-muted: rgb(var(--colour-neutral-2, 245, 245, 245));
+  --app-colour-disabled: rgb(var(--colour-neutral-3, 223, 223, 223));
+  --app-colour-disabled-text: rgb(var(--colour-neutral-5, 146, 146, 146));
+  --app-colour-planned: rgb(var(--colour-semantic-positive, 10, 138, 0));
+  --app-radius-control: var(--radius-s, 4px);
+  --app-radius-card: var(--radius-m, 8px);
+  --app-radius-pill: var(--radius-cap, 64px);
+  --app-border-thin: var(--thickness-thin, 1px);
+  --app-border-thick: var(--thickness-thick, 2px);
+  --app-space-tight: var(--space-50, 0.5rem);
+  --app-space-control: var(--space-100, 1rem);
+  --app-shadow-subtle: 0 1px 2px rgb(0 0 0 / 6%);
+  font-family: var(--app-font-family);
+  color: var(--app-colour-text);
+  background: var(--app-colour-surface-muted);
+  font-synthesis: none;
+}
+
+@theme inline {
+  --font-sans: var(--app-font-family);
+  --color-skapa-primary: var(--app-colour-primary);
+  --color-skapa-text: var(--app-colour-text);
+  --color-skapa-text-secondary: var(--app-colour-text-secondary);
+  --color-skapa-border: var(--app-colour-border);
+  --color-skapa-surface: var(--app-colour-surface);
+  --color-skapa-surface-muted: var(--app-colour-surface-muted);
+  --radius-skapa-control: var(--app-radius-control);
+  --radius-skapa-card: var(--app-radius-card);
+  --radius-skapa-pill: var(--app-radius-pill);
+}
+
+@layer base {
+  html,
+  body,
+  button,
+  select,
+  input {
+    font-family: var(--app-font-family);
+  }
+
+  body {
+    min-width: 1024px;
+    min-height: 100vh;
+    color: var(--app-colour-text);
+    background: var(--app-colour-surface-muted);
+  }
+
+  button,
+  select,
+  input {
+    outline-color: var(--app-colour-border-strong);
+  }
+
+  button:not(:disabled) {
+    cursor: pointer;
+  }
+}
+
+@layer components {
+  .field {
+    @apply w-full appearance-none bg-white px-3.5 py-3 text-sm transition;
+    border: var(--app-border-thin) solid var(--app-colour-border);
+    border-radius: var(--app-radius-control);
+    color: var(--app-colour-text);
+  }
+
+  .field:hover {
+    border-color: var(--app-colour-border-strong);
+  }
+
+  .field:focus {
+    border-color: var(--app-colour-text);
+    box-shadow: 0 0 0 var(--app-border-thin) var(--app-colour-text);
+  }
+
+  .primary,
+  .secondary {
+    @apply inline-flex h-10 items-center justify-center gap-2 px-4 text-sm font-semibold transition;
+    border-radius: var(--app-radius-pill);
+  }
+
+  .primary {
+    color: var(--app-colour-surface);
+    background: var(--app-colour-primary);
+  }
+
+  .primary:hover {
+    background: var(--app-colour-primary-hover);
+  }
+
+  .secondary {
+    border: var(--app-border-thin) solid var(--app-colour-border-strong);
+    color: var(--app-colour-text);
+    background: var(--app-colour-surface);
+  }
+
+  .secondary:hover {
+    background: var(--app-colour-surface-muted);
+  }
+
+  .primary:disabled,
+  .secondary:disabled {
+    cursor: not-allowed;
+    border-color: var(--app-colour-disabled);
+    color: var(--app-colour-disabled-text);
+    background: var(--app-colour-disabled);
+    opacity: 1;
+  }
+
+  .department {
+    @apply absolute rounded-sm border;
+  }
+
+  .bay {
+    @apply relative flex h-[34px] w-[64px] items-center justify-center rounded-[3px] border-2 text-[10px] font-bold shadow-sm transition hover:-translate-y-0.5 hover:shadow-md;
+  }
+
+  .bay.not-planned {
+    @apply border-[#89959f] bg-white text-[#586570];
+  }
+
+  .bay.planned {
+    border-color: var(--app-colour-planned);
+    background: var(--app-colour-surface);
+    color: var(--app-colour-text);
+  }
+
+  .bay.planned::after {
+    color: var(--app-colour-planned);
+  }
+
+  .bay.selected {
+    border-color: var(--app-colour-primary);
+    box-shadow: 0 0 0 3px color-mix(in srgb, var(--app-colour-primary) 25%, transparent);
+  }
+
+  .bay-tooltip {
+    @apply pointer-events-none absolute bottom-[43px] left-1/2 z-50 hidden w-44 -translate-x-1/2 bg-white p-3 text-left text-[11px] font-normal group-hover:block;
+    border: var(--app-border-thin) solid var(--app-colour-border);
+    border-radius: var(--app-radius-card);
+    box-shadow: var(--app-shadow-subtle);
+  }
+
+  .bay-tooltip button {
+    @apply pointer-events-auto;
+  }
+
+  .iso-scene {
+    width: min(70%, 760px);
+    aspect-ratio: 1.75;
+    transform: rotateX(58deg) rotateZ(-38deg);
+    transform-style: preserve-3d;
+  }
+
+  .iso-floor {
+    @apply relative h-full w-full border-[8px] border-[#7d878e] bg-[#d9dfe2] shadow-[28px_35px_38px_rgba(42,54,63,.22)];
+    transform-style: preserve-3d;
+  }
+
+  .iso-zone {
+    @apply absolute flex items-center justify-center border-2 border-white/80 text-xs font-semibold text-[#485660] shadow-[inset_0_0_0_1px_rgba(80,94,104,.12)];
+    transform: translateZ(7px);
+  }
+
+  .tool-button {
+    @apply grid h-8 w-8 place-items-center;
+    border-radius: var(--app-radius-pill);
+    color: var(--app-colour-text-secondary);
+  }
+
+  .tool-button:hover {
+    background: var(--app-colour-surface-muted);
+  }
+
+  .warning-item {
+    @apply flex w-full items-start gap-2.5 p-3 text-left transition;
+    border: var(--app-border-thin) solid var(--app-colour-border);
+    border-radius: var(--app-radius-card);
+    color: var(--app-colour-text);
+    background: var(--app-colour-surface-muted);
+  }
+
+  .warning-item:hover {
+    border-color: var(--app-colour-border-strong);
+  }
+
+  .warning-item span {
+    @apply min-w-0;
+    color: var(--app-colour-text);
+  }
+
+  .warning-item b {
+    @apply block text-xs font-semibold;
+  }
+
+  .warning-item small {
+    @apply mt-0.5 block text-[10px];
+    color: var(--app-colour-text-secondary);
+  }
+
+  .spinner {
+    @apply h-4 w-4 animate-spin rounded-full border-2 border-current border-t-transparent;
+  }
+
+  .range-group-hint {
+    margin-top: var(--app-space-tight);
+    padding: var(--space-50, 0.5rem) var(--space-75, 0.75rem);
+    border-radius: var(--app-radius-control);
+    color: var(--app-colour-text-secondary);
+    background: var(--app-colour-surface-muted);
+    font-family: var(--app-font-family);
+    font-size: var(--font-size-50, 0.75rem);
+    line-height: 1rem;
+  }
+
+  .range-group-toast {
+    position: fixed;
+    z-index: 300;
+    bottom: var(--space-150, 1.5rem);
+    left: 50%;
+    max-width: min(90vw, 32rem);
+    transform: translateX(-50%);
+    padding: var(--space-75, 0.75rem) var(--space-100, 1rem);
+    border-radius: var(--app-radius-card);
+    color: var(--app-colour-surface);
+    background: var(--app-colour-text);
+    box-shadow: var(--app-shadow-subtle);
+    font-family: var(--app-font-family);
+    font-size: var(--font-size-75, 0.875rem);
+    font-weight: var(--font-weight-bold, 700);
+  }
+
+  .flow-mode-control {
+    display: flex;
+    align-items: center;
+    gap: var(--space-50, 0.5rem);
+  }
+
+  .flow-mode-info {
+    display: flex;
+    max-width: 11rem;
+    align-items: flex-start;
+    gap: var(--space-25, 0.25rem);
+    color: var(--app-colour-text-secondary);
+    font-family: var(--app-font-family);
+    font-size: var(--font-size-20, 0.625rem);
+    line-height: 0.75rem;
+  }
+
+  .flow-mode-info svg {
+    flex: none;
+  }
+
+  .coming-later-label {
+    margin-left: var(--space-25, 0.25rem);
+    color: var(--app-colour-text-secondary);
+    font-family: var(--app-font-family);
+    font-size: var(--font-size-20, 0.625rem);
+    font-weight: var(--font-weight-regular, 400);
+    text-transform: uppercase;
+  }
+
+  .coming-later-action {
+    min-width: max-content;
+  }
+
+  .field:disabled {
+    cursor: not-allowed;
+    border-color: var(--app-colour-disabled);
+    color: var(--app-colour-disabled-text);
+    background: var(--app-colour-surface-muted);
+  }
+}
+
+/*
+ * The existing prototype uses utility classes directly in JSX. These unlayered
+ * rules intentionally override only the UI chrome while leaving plan and
+ * department drawing colours untouched.
+ */
+
+/* Pill segmented controls: 2D/3D and editor view controls. */
+div[class*='rounded-md'][class*='p-0.5']:has(> button) {
+  padding: var(--space-25, 0.25rem);
+  border: var(--app-border-thin) solid var(--app-colour-border);
+  border-radius: var(--app-radius-pill);
+  background: var(--app-colour-surface);
+  box-shadow: none;
+}
+
+div[class*='rounded-md'][class*='p-0.5']:has(> button) > button {
+  min-height: 2rem;
+  border-radius: var(--app-radius-pill);
+  color: var(--app-colour-text);
+  background: var(--app-colour-surface);
+  box-shadow: none;
+}
+
+div[class*='rounded-md'][class*='p-0.5']:has(> button) > button[class*='bg-[#0058a3]'],
+div[class*='rounded-md'][class*='p-0.5']:has(> button) > button[class*='bg-[#e7f0f7]'],
+div[class*='rounded-md'][class*='p-0.5']:has(> button) > button[class*='bg-[#111111]'] {
+  color: var(--app-colour-surface);
+  background: var(--app-colour-text);
+}
+
+/* Text-only editor tabs with a strong active underline. */
+aside > div[class*='grid'][class*='grid-cols-2'][class*='border-b'] {
+  background: var(--app-colour-surface);
+}
+
+aside > div[class*='grid'][class*='grid-cols-2'][class*='border-b'] > button {
+  border: 0;
+  border-bottom: var(--app-border-thick) solid transparent;
+  border-radius: 0;
+  color: var(--app-colour-text-secondary);
+  background: transparent;
+}
+
+aside > div[class*='grid'][class*='grid-cols-2'][class*='border-b'] > button[class*='border-[#0058a3]'] {
+  border-bottom-width: 4px;
+  border-bottom-color: var(--app-colour-text);
+  color: var(--app-colour-text);
+}
+
+/* Panels, cards and floating information surfaces. */
+section[class*='rounded-xl'],
+aside,
+div[class*='rounded-lg'][class*='border'][class*='bg-white'],
+div[class*='rounded-md'][class*='border'][class*='bg-white'] {
+  border-color: var(--app-colour-border);
+  border-radius: var(--app-radius-card);
+  background: var(--app-colour-surface);
+  box-shadow: none;
+}
+
+section[class*='rounded-xl'] {
+  box-shadow: var(--app-shadow-subtle);
+}
+
+aside > div > div[class*='border-b'],
+aside > div[class*='border-l'] {
+  border-color: var(--app-colour-border);
+}
+
+div[class*='bg-[#f3f6f8]'],
+div[class*='bg-[#f3f5f6]'],
+div[class*='bg-[#f2f3f4]'],
+div[class*='bg-[#f5f8fa]'],
+div[class*='bg-[#f1f3f4]'] {
+  background: var(--app-colour-surface-muted);
+}
+
+/* General UI text and borders use the semantic theme aliases. */
+header,
+main,
+aside,
+section {
+  color: var(--app-colour-text);
+}
+
+header,
+div[class*='border-b'],
+div[class*='border-l'] {
+  border-color: var(--app-colour-border);
+}
+
+button[class*='text-[#0058a3]'] {
+  color: var(--app-colour-primary);
+}
+
+button[class*='text-[#0058a3]']:hover {
+  color: var(--app-colour-primary-hover);
+}
+
+/* Compact icon buttons use the same pill language without changing dimensions. */
+button[class*='place-items-center'][class*='rounded-md'][class*='border'],
+button.tool-button {
+  border-radius: var(--app-radius-pill);
+}
+
+/* Inputs and checkboxes follow the shared focus and selection colours. */
+input[type='checkbox'] {
+  accent-color: var(--app-colour-primary);
+}
+
+input[type='checkbox']:focus-visible,
+select:focus-visible,
+button:focus-visible {
+  outline: var(--app-border-thick) solid var(--app-colour-text);
+  outline-offset: var(--space-25, 0.25rem);
+}
+
+/* Planned status is the only green status treatment. */
+span[class*='bg-[#3f815b]'],
+span[class*='bg-[#397553]'] {
+  background: var(--app-colour-planned);
+}
+
+/* Replace heavy UI elevation while preserving the 3D plan floor shadow. */
+section[class*='shadow-'],
+div[class*='shadow-xl']:not(.iso-floor),
+div[class*='shadow-[0_8px_24px'] {
+  box-shadow: var(--app-shadow-subtle);
+}
+
+/* Keep segmented controls fully pill-shaped after generic card overrides. */
+div[class*='rounded-md'][class*='p-0.5']:has(> button),
+.flow-mode-control > div {
+  border-radius: var(--app-radius-pill);
+}
+
+div[class*='rounded-md'][class*='p-0.5']:has(> button) > button,
+.flow-mode-control > div > button {
+  border-radius: var(--app-radius-pill);
+}
+
+/* Explicit segmented-control contract; keep last to prevent global overrides. */
+.segmented-control {
+  overflow: hidden !important;
+  padding: 4px !important;
+  border: 1px solid #dfdfdf !important;
+  border-radius: 9999px !important;
+  background: #ffffff !important;
+}
+
+.segmented-control > .segmented-control__option {
+  border-radius: 9999px !important;
+  color: #111111 !important;
+  background: transparent !important;
+  box-shadow: none !important;
+}
+
+.segmented-control > .segmented-control__option--selected {
+  color: #ffffff !important;
+  background: #111111 !important;
+}
